@@ -649,3 +649,16 @@ a, button, .desktop-icon, .taskbar-clock, .tray-btn {
   border: none;
   background: #ffffff;
 }
+
+
+/* ---------- Evitar que se seleccione el texto al hacer clic ---------- */
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.info-body {
+  -webkit-user-select: text;
+  user-select: text;
+}

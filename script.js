@@ -223,6 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.social-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
+      if (btn.hasAttribute('data-external')) return; // X y TikTok no permiten incrustarse: abren en pestaña nueva
       e.preventDefault();
       e.stopPropagation();
       closeNotifPanel();
