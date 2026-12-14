@@ -93,6 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
     powerBtn.addEventListener('click', () => {
       closeNotifPanel();
       closeCalendar();
+      closeApp();
       switchScreen(mainScreen, shutdownScreen);
 
       setTimeout(() => {
@@ -208,4 +209,33 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.target === infoOverlay) closeInfo();
     });
   }
+  // ---------- Ventana de app (redes sociales) ----------
+  const appWindow = document.getElementById('appWindow');
+  const appTitle = document.getElementById('appTitle');
+  const appFrame = document.getElementById('appFrame');
+  const appExternal = document.getElementById('appExternal');
+  const appClose = document.getElementById('appClose');
+
+  function closeApp() {
+    appWindow.hidden = true;
+    appFrame.src = 'about:blank';
+  }
+
+  document.querySelectorAll('.social-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeNotifPanel();
+      closeCalendar();
+      appTitle.textContent = btn.getAttribute('aria-label') || 'App';
+      appExternal.href = btn.href;
+      appFrame.src = btn.dataset.embed || btn.href;
+      appWindow.hidden = false;
+    });
+  });
+
+  if (appClose) appClose.addEventListener('click', closeApp);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !appWindow.hidden) closeApp();
+  });
 });

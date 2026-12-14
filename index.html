@@ -79,7 +79,7 @@
         </span>
       </a>
 
-      <a class="social-btn kick" href="https://kick.com/maxjhon22" target="_blank" rel="noopener noreferrer" aria-label="Kick">
+      <a class="social-btn kick" data-embed="https://player.kick.com/maxjhon22" href="https://kick.com/maxjhon22" target="_blank" rel="noopener noreferrer" aria-label="Kick">
         <span class="glyph">K</span>
       </a>
 
@@ -141,6 +141,18 @@
       </div>
       <div class="info-body" id="infoBody"></div>
     </div>
+  </div>
+
+  <!-- Ventana de app (redes sociales dentro de la página) -->
+  <div class="app-window" id="appWindow" hidden>
+    <div class="app-titlebar">
+      <span class="app-title" id="appTitle">App</span>
+      <div class="app-actions">
+        <a class="app-external" id="appExternal" href="#" target="_blank" rel="noopener noreferrer">Abrir en pestaña nueva ↗</a>
+        <button class="app-close" id="appClose" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
+    <iframe class="app-frame" id="appFrame" title="App" src="about:blank" allowfullscreen></iframe>
   </div>
 
   <script src="script.js"></script>
