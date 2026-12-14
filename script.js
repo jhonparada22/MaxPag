@@ -132,15 +132,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const notifBtn = document.getElementById('notifBtn');
   const notifPanel = document.getElementById('notifPanel');
 
+  const latestFrame = document.getElementById('latestFrame');
+
   function closeNotifPanel() {
-    if (notifPanel) notifPanel.hidden = true;
+    if (!notifPanel || notifPanel.hidden) return;
+    notifPanel.hidden = true;
+    latestFrame.src = 'about:blank'; // detiene el video al cerrar
   }
+
+  if (notifPanel) notifPanel.addEventListener('click', (e) => e.stopPropagation());
 
   if (notifBtn) {
     notifBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       closeCalendar();
-      notifPanel.hidden = !notifPanel.hidden;
+      if (notifPanel.hidden) {
+        notifPanel.hidden = false;
+        latestFrame.src = latestFrame.dataset.src; // carga y reproduce el último video
+      } else {
+        closeNotifPanel();
+      }
     });
   }
 

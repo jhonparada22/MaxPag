@@ -94,13 +94,9 @@
 
     <!-- Panel de notificaciones (stream + último video) -->
     <div class="notif-panel" id="notifPanel" hidden>
-      <span class="notif-title">En vivo</span>
-      <div class="notif-card stream-card">
-        <iframe src="https://player.kick.com/maxjhon22" title="Stream en vivo" allowfullscreen loading="lazy" scrolling="no" frameborder="0"></iframe>
-      </div>
       <span class="notif-title">Último video</span>
-      <div class="notif-card video-card">
-        <p>No hay videos subidos</p>
+      <div class="notif-card stream-card">
+        <iframe id="latestFrame" data-src="https://www.youtube.com/embed/videoseries?list=UUVnMalPcL5l1srq8FZNjozw&autoplay=1" src="about:blank" title="Último video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
       </div>
     </div>
 
