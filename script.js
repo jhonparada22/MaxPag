@@ -94,6 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
       closeNotifPanel();
       closeCalendar();
       closeApp();
+      closeTikTok();
       switchScreen(mainScreen, shutdownScreen);
 
       setTimeout(() => {
@@ -224,6 +225,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.social-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       if (btn.hasAttribute('data-external')) return; // X y TikTok no permiten incrustarse: abren en pestaña nueva
+      if (btn.hasAttribute('data-tiktok')) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeNotifPanel();
+        closeCalendar();
+        closeApp();
+        openTikTok();
+        return;
+      }
+      closeTikTok();
       e.preventDefault();
       e.stopPropagation();
       closeNotifPanel();
@@ -238,5 +249,103 @@ document.addEventListener('DOMContentLoaded', () => {
   if (appClose) appClose.addEventListener('click', closeApp);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !appWindow.hidden) closeApp();
+  });
+  // ---------- Ventana de TikTok (feed vertical) ----------
+  // Pega aquí los enlaces de tus videos (completos, no los cortos vm.tiktok.com), en el orden que quieras
+  const TIKTOK_VIDEOS = [
+    'https://www.tiktok.com/@maxjhon22/video/7678455042071956757',
+    'https://www.tiktok.com/@maxjhon22/video/7678159883350461717',
+    'https://www.tiktok.com/@maxjhon22/video/7651045954971340053'
+  ];
+
+  const ttWindow = document.getElementById('ttWindow');
+  const ttViewport = document.getElementById('ttViewport');
+  const ttTrack = document.getElementById('ttTrack');
+  const ttCounter = document.getElementById('ttCounter');
+  const ttExternal = document.getElementById('ttExternal');
+  const ttUp = document.getElementById('ttUp');
+  const ttDown = document.getElementById('ttDown');
+  const ttClose = document.getElementById('ttClose');
+  const ttIds = TIKTOK_VIDEOS.map((u) => (u.match(/video\/(\d+)/) || [])[1]).filter(Boolean);
+  let ttIndex = 0;
+  let ttBuilt = false;
+  let ttLocked = false;
+
+  function buildTikTok() {
+    if (ttBuilt) return;
+    ttIds.forEach(() => {
+      const slide = document.createElement('div');
+      slide.className = 'tt-slide';
+      const frame = document.createElement('iframe');
+      frame.title = 'Video de TikTok';
+      frame.allow = 'fullscreen';
+      slide.appendChild(frame);
+      ttTrack.appendChild(slide);
+    });
+    ttBuilt = true;
+  }
+
+  function ttShow(i) {
+    if (!ttIds.length) return;
+    ttIndex = Math.max(0, Math.min(ttIds.length - 1, i));
+    ttTrack.style.transform = `translateY(-${ttIndex * 100}%)`;
+    // Solo se cargan el video actual y el siguiente; el resto se descarga (así se detiene su audio)
+    ttTrack.querySelectorAll('iframe').forEach((frame, n) => {
+      const src = (n === ttIndex || n === ttIndex + 1)
+        ? `https://www.tiktok.com/embed/v2/${ttIds[n]}`
+        : 'about:blank';
+      if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+    });
+    ttCounter.textContent = `${ttIndex + 1} / ${ttIds.length}`;
+    ttExternal.href = `https://www.tiktok.com/@maxjhon22/video/${ttIds[ttIndex]}`;
+    ttUp.disabled = ttIndex === 0;
+    ttDown.disabled = ttIndex === ttIds.length - 1;
+  }
+
+  function ttStep(dir) {
+    if (ttLocked) return;
+    const target = ttIndex + dir;
+    if (target < 0 || target > ttIds.length - 1) return;
+    ttLocked = true;
+    ttShow(target);
+    setTimeout(() => { ttLocked = false; }, 450);
+  }
+
+  function openTikTok() {
+    buildTikTok();
+    ttWindow.hidden = false;
+    ttShow(ttIndex);
+  }
+
+  function closeTikTok() {
+    if (!ttWindow || ttWindow.hidden) return;
+    ttWindow.hidden = true;
+    ttTrack.querySelectorAll('iframe').forEach((f) => f.setAttribute('src', 'about:blank'));
+  }
+
+  if (ttClose) ttClose.addEventListener('click', closeTikTok);
+  if (ttUp) ttUp.addEventListener('click', () => ttStep(-1));
+  if (ttDown) ttDown.addEventListener('click', () => ttStep(1));
+
+  // Deslizar: rueda del mouse y gesto táctil (en las franjas laterales; el video captura sus propios gestos)
+  ttViewport.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    ttStep(e.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+
+  let ttTouchY = null;
+  ttViewport.addEventListener('touchstart', (e) => { ttTouchY = e.touches[0].clientY; }, { passive: true });
+  ttViewport.addEventListener('touchend', (e) => {
+    if (ttTouchY === null) return;
+    const dy = ttTouchY - e.changedTouches[0].clientY;
+    ttTouchY = null;
+    if (Math.abs(dy) > 40) ttStep(dy > 0 ? 1 : -1);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (ttWindow.hidden) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); ttStep(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); ttStep(-1); }
+    else if (e.key === 'Escape') closeTikTok();
   });
 });

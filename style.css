@@ -662,3 +662,90 @@ body {
   -webkit-user-select: text;
   user-select: text;
 }
+
+
+/* ---------- Ventana de TikTok (feed vertical) ---------- */
+
+.tt-window {
+  position: fixed;
+  inset: 0 0 52px 0;
+  margin: auto;
+  width: min(400px, 94vw);
+  height: min(680px, 82vh);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: #000000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+  animation: windowOpen 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tt-window[hidden] {
+  display: none;
+}
+
+.tt-counter {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666666;
+}
+
+.tt-viewport {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.tt-track {
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tt-slide {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tt-slide iframe {
+  width: 325px;
+  max-width: 100%;
+  height: 100%;
+  border: none;
+  background: #000000;
+}
+
+.tt-nav {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+}
+
+.tt-nav-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 12px;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.tt-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.tt-nav-btn:disabled {
+  opacity: 0.3;
+}

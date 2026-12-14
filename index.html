@@ -83,11 +83,11 @@
         <span class="glyph">K</span>
       </a>
 
-      <a class="social-btn x" data-external href="https://x.com/MaxaPan22" target="_blank" rel="noopener noreferrer" aria-label="X">
+      <a class="social-btn x" data-external href="https://x.com/MaxJhon22" target="_blank" rel="noopener noreferrer" aria-label="X">
         <svg viewBox="0 0 24 24" class="social-icon"><path d="M17.5 3h3l-7.4 8.4L21.9 21h-6.8l-5.3-6.9L3.7 21H.7l7.9-9L.9 3h7l4.8 6.3L17.5 3Zm-1.2 16.1h1.7L7.8 4.8H6l10.3 14.3Z"/></svg>
       </a>
 
-      <a class="social-btn tiktok" data-external href="https://www.tiktok.com/@maxjhon22" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+      <a class="social-btn tiktok" data-tiktok href="https://www.tiktok.com/@maxjhon22" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
         <svg viewBox="0 0 24 24" class="social-icon"><path d="M16.6 5.8c-.9-.9-1.4-2.1-1.5-3.4h-3.2v13.3c0 1.5-1.2 2.7-2.7 2.7-1.5 0-2.7-1.2-2.7-2.7 0-1.5 1.2-2.7 2.7-2.7.3 0 .6.05.9.14v-3.3c-.3-.04-.6-.07-.9-.07-3.2 0-5.9 2.6-5.9 5.9 0 3.2 2.6 5.9 5.9 5.9 3.2 0 5.9-2.6 5.9-5.9V9.2c1.2.9 2.7 1.4 4.3 1.4V7.4c-1 0-1.9-.3-2.8-.9-.3-.2-.6-.5-.9-.7Z"/></svg>
       </a>
     </div>
@@ -140,6 +140,25 @@
         <button class="info-close" id="infoClose">✕</button>
       </div>
       <div class="info-body" id="infoBody"></div>
+    </div>
+  </div>
+
+  <!-- Ventana de TikTok (feed vertical con deslizar) -->
+  <div class="tt-window" id="ttWindow" hidden>
+    <div class="app-titlebar">
+      <span class="app-title">TikTok</span>
+      <span class="tt-counter" id="ttCounter">1 / 1</span>
+      <div class="app-actions">
+        <a class="app-external" id="ttExternal" href="#" target="_blank" rel="noopener noreferrer">Abrir ↗</a>
+        <button class="app-close" id="ttClose" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
+    <div class="tt-viewport" id="ttViewport">
+      <div class="tt-track" id="ttTrack"></div>
+      <div class="tt-nav">
+        <button class="tt-nav-btn" id="ttUp" aria-label="Video anterior">▲</button>
+        <button class="tt-nav-btn" id="ttDown" aria-label="Siguiente video">▼</button>
+      </div>
     </div>
   </div>
 
